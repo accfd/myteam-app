@@ -302,13 +302,6 @@
       box-shadow: 0 8px 18px rgba(16, 40, 78, 0.08);
     }
 
-    .btn-pwa {
-      display: none;
-      background: linear-gradient(180deg, var(--gold-mid), var(--gold-deep));
-      color: #261A00;
-      box-shadow: 0 10px 22px rgba(217, 155, 38, 0.28);
-    }
-
     .apk-meta {
       margin-top: 14px;
       font-size: 0.84rem;
@@ -546,9 +539,6 @@
                 <span>Unduh MyTeam.apk (v1.0.0)</span>
               </a>
               <a class="btn btn-secondary" href="#instal">Panduan Instal</a>
-              <button id="btnPwaInstall" class="btn btn-pwa" type="button">
-                Pasang Web App
-              </button>
             </div>
             <p class="apk-meta">Android 7.0+ (arm64) &bull; 22.3 MB &bull; Rilis Resmi Mandiri</p>
           </div>
@@ -685,30 +675,6 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    let deferredPrompt = null;
-    const installBtn = document.getElementById('btnPwaInstall');
-
-    window.addEventListener('beforeinstallprompt', (event) => {
-      event.preventDefault();
-      deferredPrompt = event;
-      if (installBtn) installBtn.style.display = 'inline-flex';
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredPrompt = null;
-      if (installBtn) installBtn.style.display = 'none';
-    });
-
-    if (installBtn) {
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.style.display = 'none';
       });
     }
   </script>
