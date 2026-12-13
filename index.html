@@ -448,13 +448,13 @@
     /* Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(12px, 1.8vh, 18px);
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(12px, 1.8vh, 18px);
     }
 
@@ -591,7 +591,7 @@
       .hero-orb-tl { width: 44px; height: 44px; top: -14px; left: -8px; }
       .hero-orb-tr { width: 32px; height: 32px; top: -10px; right: 16px; }
       .hero-orb-br { width: 40px; height: 40px; bottom: -12px; right: -8px; }
-      .steps-list { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .steps-list { grid-template-columns: 1fr; }
       .release-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'myteam-promo-v3';
+const CACHE_NAME = 'myteam-promo-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
